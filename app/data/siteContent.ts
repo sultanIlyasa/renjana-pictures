@@ -65,15 +65,6 @@ export type Stat = {
   label: string;
 };
 
-/* A press mention. Cards built from these link out to the publisher. */
-export type ArticleCard = {
-  slug: string;
-  project: string;
-  title: string;
-  url: string;
-  source: string;
-};
-
 export type Testimonial = {
   image: string;
   alt: string;
@@ -109,12 +100,9 @@ export type StoryCopy = {
   testimonialCredit: string;
   testimonialTitle: string;
   testimonials: Testimonial[];
-  articleCredit: string;
-  articleTitle: string;
-  articlePrev: string;
-  articleNext: string;
-  articleCta: string;
-  articles: ArticleCard[];
+  partnersTitle: string;
+  partnersLead: string;
+  partnersResults: string;
   contactCredit: string;
   contactTitle: string;
   contactBody: string;

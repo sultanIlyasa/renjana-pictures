@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PRESS_ARTICLES } from "../data/articles";
+import { PARTNERSHIPS } from "../data/partnerships";
 import type {
   ContactDetails,
   StoryContent,
@@ -17,9 +17,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
-
-const ARTICLE_LOOP_COPY_COUNT = 5;
-const ARTICLE_LOOP_START_COPY = 2;
 
 const CONTACT_DETAILS: ContactDetails = {
   phoneDisplay: "0878-8210-0888",
@@ -209,13 +206,10 @@ const STORY_COPY: Record<SiteLanguage, StoryCopy> = {
         caption: "Caption gambar: placeholder tekstur air untuk artikel produk.",
       },
     ],
-    articleCredit: "Liputan media",
-    articleTitle: "Cerita, Insight, dan Perspektif.",
-    articlePrev: "Artikel sebelumnya",
-    articleNext: "Artikel berikutnya",
-    articleCta: "Baca di media",
-    /* Always overridden with PRESS_ARTICLES; kept to satisfy StoryCopy. */
-    articles: PRESS_ARTICLES,
+    partnersTitle: "Kemitraan yang sudah kami jalankan.",
+    partnersLead:
+      "Kami bekerja bersama kementerian, BUMN, dan pemerintah daerah. Buka setiap nama untuk melihat apa yang kami kerjakan bersama.",
+    partnersResults: "Hasil yang sudah terbit",
     contactCredit: "Kontak langsung",
     contactTitle: "Bawa brief berikutnya ke Renjana.",
     contactBody:
@@ -387,13 +381,10 @@ const STORY_COPY: Record<SiteLanguage, StoryCopy> = {
         caption: "Image caption: water texture placeholder for product article.",
       },
     ],
-    articleCredit: "In the press",
-    articleTitle: "Stories, Insight, and Perspective.",
-    articlePrev: "Previous article",
-    articleNext: "Next article",
-    articleCta: "Read the coverage",
-    /* Always overridden with PRESS_ARTICLES; kept to satisfy StoryCopy. */
-    articles: PRESS_ARTICLES,
+    partnersTitle: "The partnerships behind our work.",
+    partnersLead:
+      "We work with ministries, state-owned companies, and local government. Open a name to see what we made together.",
+    partnersResults: "Published results",
     contactCredit: "Direct contact",
     contactTitle: "Bring the next brief to Renjana.",
     contactBody:
@@ -453,7 +444,6 @@ function getStoryCopy(language: SiteLanguage, content?: StoryContent) {
     testimonials: content?.testimonials?.length
       ? content.testimonials
       : fallback.testimonials,
-    articles: content?.articles?.length ? content.articles : fallback.articles,
   } satisfies StoryCopy;
 }
 
@@ -470,22 +460,6 @@ function getNormalizedLoopPosition(position: number, total: number) {
   if (total < 2) return position;
   if (position < total) return position + total;
   if (position >= total * 2) return position - total;
-  return position;
-}
-
-function getArticleLoopStartPosition(total: number) {
-  return total > 1 ? total * ARTICLE_LOOP_START_COPY : 0;
-}
-
-function getArticleNormalizedLoopPosition(position: number, total: number) {
-  if (total < 2) return position;
-
-  const lowBoundary = total;
-  const highBoundary = total * (ARTICLE_LOOP_COPY_COUNT - 1);
-  const offset = total * ARTICLE_LOOP_START_COPY;
-
-  if (position < lowBoundary) return position + offset;
-  if (position >= highBoundary) return position - offset;
   return position;
 }
 
@@ -525,14 +499,9 @@ export default function StorySections({
   const rootRef = useRef<HTMLDivElement>(null);
   const statsRef = useRef<HTMLElement>(null);
   const reelShellRef = useRef<HTMLDivElement>(null);
-  const articleShellRef = useRef<HTMLDivElement>(null);
   const reelJumpRef = useRef(true);
-  const articleJumpRef = useRef(true);
   const [formState, setFormState] = useState<"idle" | "sending" | "sent">("idle");
-  const copy = getStoryCopy(language, {
-    ...content,
-    articles: PRESS_ARTICLES,
-  });
+  const copy = getStoryCopy(language, content);
   const contactDetails = {
     ...CONTACT_DETAILS,
     ...content?.contactDetails,
@@ -551,21 +520,11 @@ export default function StorySections({
           aria: `Renjana clients: ${CLIENT_LOGO_NAMES}`,
         };
   const reelCount = copy.reels.length;
-  const articleCount = copy.articles.length;
   const [reelPosition, setReelPosition] = useState(() =>
     getLoopStartPosition(reelCount),
   );
-  const [articlePosition, setArticlePosition] = useState(() =>
-    getArticleLoopStartPosition(articleCount),
-  );
   const reelIndex = getLoopIndex(reelPosition, reelCount);
-  const articleIndex = getLoopIndex(articlePosition, articleCount);
   const reelLoopItems = getLoopItems(copy.reels);
-  const articleLoopItems = getLoopItems(
-    copy.articles,
-    ARTICLE_LOOP_COPY_COUNT,
-    ARTICLE_LOOP_START_COPY,
-  );
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -606,39 +565,6 @@ export default function StorySections({
 
     return () => window.clearTimeout(resetTimer);
   }, [reelCount, reelPosition]);
-
-  useIsomorphicLayoutEffect(() => {
-    const shell = articleShellRef.current;
-    if (!shell) return;
-
-    const cards = shell.querySelectorAll<HTMLElement>("[data-article-card]");
-    const target = cards[articlePosition];
-    if (!target) return;
-
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const shouldJump = articleJumpRef.current;
-    articleJumpRef.current = false;
-    shell.scrollTo({
-      left: target.offsetLeft - (shell.clientWidth - target.clientWidth) / 2,
-      behavior: reduce || shouldJump ? "auto" : "smooth",
-    });
-
-    const normalizedPosition = getArticleNormalizedLoopPosition(
-      articlePosition,
-      articleCount,
-    );
-    if (normalizedPosition === articlePosition) return;
-
-    const resetTimer = window.setTimeout(
-      () => {
-        articleJumpRef.current = true;
-        setArticlePosition(normalizedPosition);
-      },
-      reduce ? 0 : 320,
-    );
-
-    return () => window.clearTimeout(resetTimer);
-  }, [articleCount, articlePosition]);
 
   useIsomorphicLayoutEffect(() => {
     const root = rootRef.current;
@@ -708,11 +634,6 @@ export default function StorySections({
   const moveReel = (direction: 1 | -1) => {
     if (reelCount < 2) return;
     setReelPosition((current) => current + direction);
-  };
-
-  const moveArticle = (direction: 1 | -1) => {
-    if (articleCount < 2) return;
-    setArticlePosition((current) => current + direction);
   };
 
   const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -919,77 +840,70 @@ export default function StorySections({
         </div>
       </section>
 
-      <section className={styles.news} aria-labelledby="news-title">
+      <section
+        id="partnerships"
+        className={styles.partners}
+        aria-labelledby="partners-title"
+      >
         <div className={styles.inner}>
-          <div className={styles.newsHeader}>
-            <div>
-              <span className={styles.credit}>{copy.articleCredit}</span>
-              <h2 id="news-title" className={styles.sectionTitle}>
-                {copy.articleTitle}
-              </h2>
-            </div>
-            <div className={styles.articleControls}>
-              <button
-                type="button"
-                onClick={() => moveArticle(-1)}
-                aria-label={copy.articlePrev}
-                disabled={articleCount < 2}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M15 5l-7 7 7 7" />
-                </svg>
-              </button>
-              <span>
-                {String(articleIndex + 1).padStart(2, "0")} /{" "}
-                {String(copy.articles.length).padStart(2, "0")}
-              </span>
-              <button
-                type="button"
-                onClick={() => moveArticle(1)}
-                aria-label={copy.articleNext}
-                disabled={articleCount < 2}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
+          <div className={styles.partnersHeader}>
+            <h2 id="partners-title" className={styles.sectionTitle}>
+              {copy.partnersTitle}
+            </h2>
+            <p className={styles.lead}>{copy.partnersLead}</p>
           </div>
 
-          <div ref={articleShellRef} className={styles.articleCarousel}>
-            <div className={styles.articleTrack}>
-              {articleLoopItems.map(({ item: article, isClone, key, position }) => {
-                const isHiddenClone = isClone && position !== articlePosition;
+          <div className={styles.partnerList}>
+            {PARTNERSHIPS.map((partner, index) => (
+              <details
+                key={partner.slug}
+                className={styles.partner}
+                open={index === 0}
+                /* Panels change page height, so later triggers must re-measure. */
+                onToggle={() => ScrollTrigger.refresh()}
+              >
+                <summary className={styles.partnerSummary}>
+                  <h3>{partner.name[language]}</h3>
+                  <span className={styles.partnerScope}>
+                    {partner.scope[language]}
+                  </span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path className={styles.partnerPlus} d="M12 5v14" />
+                  </svg>
+                </summary>
 
-                return (
-                  <article
-                    key={key}
-                    aria-hidden={isHiddenClone}
-                    data-article-card
-                    data-active={position === articlePosition}
-                    data-loop-position={position}
-                    className={styles.article}
-                  >
-                    <p className={styles.articleCaption}>{article.project}</p>
-                    <div className={styles.articleBody}>
-                      <span>{article.source}</span>
-                      <h3>{article.title}</h3>
-                      <a
-                        href={article.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        tabIndex={isHiddenClone ? -1 : undefined}
-                      >
-                        <span>{copy.articleCta}</span>
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M7 17 17 7M9 7h8v8" />
-                        </svg>
-                      </a>
+                <div
+                  className={styles.partnerPanel}
+                  data-photo={partner.photo ? "true" : undefined}
+                >
+                  {partner.photo && (
+                    <div className={styles.partnerPhoto}>
+                      <Image
+                        src={partner.photo.src}
+                        alt={partner.photo.alt[language]}
+                        fill
+                        sizes="(max-width: 820px) 100vw, 42vw"
+                      />
                     </div>
-                  </article>
-                );
-              })}
-            </div>
+                  )}
+                  <div className={styles.partnerDetail}>
+                    <p>{partner.summary[language]}</p>
+                    <h4>{copy.partnersResults}</h4>
+                    <ul>
+                      {partner.results.map((result) => (
+                        <li key={result.url}>
+                          <a href={result.url} target="_blank" rel="noreferrer">
+                            <span lang="id">{result.title}</span>
+                            <small>{result.source}</small>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            ))}
           </div>
         </div>
       </section>

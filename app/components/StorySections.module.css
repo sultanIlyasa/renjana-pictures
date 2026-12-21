@@ -65,7 +65,7 @@
 .serviceIntro > *,
 .horizontalHeader > *,
 .testimonialHeader > *,
-.newsHeader > *,
+.partnersHeader > *,
 .contactInner > * {
   min-width: 0;
 }
@@ -451,8 +451,7 @@
   line-height: 1;
 }
 
-.carouselBar button,
-.articleControls button {
+.carouselBar button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -469,27 +468,23 @@
     color var(--dur-state) var(--ease-out-quart);
 }
 
-.carouselBar button:not(:disabled):hover,
-.articleControls button:not(:disabled):hover {
+.carouselBar button:not(:disabled):hover {
   background: var(--cream);
   border-color: var(--cream);
   color: var(--void);
 }
 
-.carouselBar button:disabled,
-.articleControls button:disabled {
+.carouselBar button:disabled {
   cursor: not-allowed;
   opacity: 0.34;
 }
 
-.carouselBar button:focus-visible,
-.articleControls button:focus-visible {
+.carouselBar button:focus-visible {
   outline: 2px solid var(--emerald);
   outline-offset: 3px;
 }
 
-.carouselBar svg,
-.articleControls svg {
+.carouselBar svg {
   width: 18px;
   height: 18px;
   fill: none;
@@ -805,192 +800,161 @@
   color: var(--mist);
 }
 
-.news {
+.partners {
   padding-block: clamp(6rem, 14vh, 10rem);
   background: var(--void);
 }
 
-.newsHeader {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
+.partnersHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(22rem, 0.62fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  align-items: end;
   margin-bottom: clamp(2.5rem, 6vw, 5rem);
 }
 
-.articleControls {
-  display: flex;
+.partnersHeader .lead {
+  margin: 0;
+}
+
+.partnerList {
+  border-top: 1px solid var(--hairline);
+}
+
+.partner {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.partnerSummary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.5fr) 1.5rem;
+  gap: 0.4rem clamp(1rem, 3vw, 3rem);
   align-items: center;
-  gap: 0.65rem;
-  flex-shrink: 0;
-  color: var(--mist);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  line-height: 1;
+  padding-block: clamp(1.15rem, 2vw, 1.7rem);
+  cursor: pointer;
+  list-style: none;
 }
 
-.articleControls span {
-  min-width: 4.8rem;
-  text-align: center;
-}
-
-.articleCarousel {
-  --article-card: clamp(17rem, 24vw, 21rem);
-  --article-gap: clamp(0.85rem, 1.6vw, 1.25rem);
-  width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-padding-inline: 50%;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.articleCarousel::-webkit-scrollbar {
+.partnerSummary::-webkit-details-marker {
   display: none;
 }
 
-.articleTrack {
-  display: flex;
-  gap: var(--article-gap);
-  width: max-content;
-  min-width: 100%;
-  padding-inline: max(0rem, calc((100% - var(--article-card)) / 2));
-}
-
-.article {
-  flex: 0 0 var(--article-card);
-  display: grid;
-  /* Press cards carry no imagery: project kicker, then the body. */
-  grid-template-rows: auto 1fr;
-  min-height: 19rem;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid color-mix(in oklch, var(--cream) 12%, var(--hairline));
-  border-radius: 4px;
-  background:
-    linear-gradient(120deg, rgba(37, 158, 143, 0.08), transparent 42%),
-    var(--surface);
-  transition:
-    background 260ms var(--ease-out-quart),
-    border-color 260ms var(--ease-out-quart),
-    box-shadow 260ms var(--ease-out-quart),
-    color 260ms var(--ease-out-quart),
-    transform 260ms var(--ease-out-quart);
-  scroll-snap-align: center;
-}
-
-.article:hover {
-  background: color-mix(in oklch, var(--surface) 78%, var(--emerald));
-}
-
-.article[data-active="true"] {
-  border-color: color-mix(in oklch, var(--emerald) 70%, var(--cream));
-  box-shadow: 0 24px 70px -34px rgba(37, 158, 143, 0.5);
-  transform: translateY(-4px);
-}
-
-.articleCaption {
-  min-height: 3.35rem;
+.partnerSummary h3 {
   margin: 0;
-  padding: 0.78rem clamp(1rem, 2vw, 1.25rem);
-  border-bottom: 1px solid var(--hairline);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  color: var(--mist);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--cream);
+  text-wrap: balance;
+  transition: color var(--dur-state) var(--ease-out-quart);
 }
 
-.articleBody {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  padding: clamp(1rem, 2vw, 1.35rem);
-}
-
-.articleBody span {
-  display: block;
-  margin-bottom: 1rem;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.partnerSummary:hover h3 {
   color: var(--emerald);
 }
 
-/* Headlines come straight from the publisher, so length varies a lot. */
-.articleBody h3 {
-  display: -webkit-box;
-  overflow: hidden;
-  margin: 0;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 5;
-  font-family: var(--font-display), sans-serif;
-  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  color: var(--cream);
+.partnerSummary:focus-visible,
+.partnerDetail a:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 4px;
 }
 
-.articleBody p {
-  display: -webkit-box;
-  overflow: hidden;
-  margin: 0.9rem 0 0;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+.partnerScope {
   font-size: 0.96rem;
-  line-height: 1.6;
+  line-height: 1.5;
   color: var(--mist);
 }
 
-.articleBody a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  width: fit-content;
-  /* auto pushes the CTA to the card foot so every card aligns. */
-  margin-top: auto;
-  padding-top: 1.4rem;
-  color: var(--cream);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.articleBody a span {
-  margin: 0;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--emerald);
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-}
-
-.articleBody a svg {
-  width: 0.85rem;
-  height: 0.85rem;
+.partnerSummary svg {
+  width: 1.5rem;
+  height: 1.5rem;
   fill: none;
-  stroke: var(--emerald);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke: var(--cream);
+  stroke-width: 1.5;
+}
+
+.partnerPlus {
+  transform-origin: center;
   transition: transform var(--dur-state) var(--ease-out-quart);
 }
 
-.articleBody a:hover svg {
-  transform: translate(2px, -2px);
+.partner[open] .partnerPlus {
+  transform: scaleY(0);
 }
 
-.articleBody a:focus-visible {
-  outline: 2px solid var(--emerald);
-  outline-offset: 4px;
+.partnerPanel {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: 0.5rem clamp(2rem, 4vw, 3.5rem);
+}
+
+.partnerPanel[data-photo] {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+}
+
+.partnerPhoto {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.partnerPhoto img {
+  object-fit: cover;
+}
+
+.partnerDetail > p {
+  margin: 0;
+  max-width: 58ch;
+  font-size: clamp(1.02rem, 1.3vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--cream);
+  text-wrap: pretty;
+}
+
+.partnerDetail h4 {
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--mist);
+}
+
+.partnerDetail ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partnerDetail a {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: 0.75rem;
+  color: var(--cream);
+  font-size: 0.98rem;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.partnerDetail a span {
+  text-decoration: underline;
+  text-decoration-color: var(--hairline);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--dur-state) var(--ease-out-quart);
+}
+
+.partnerDetail a:hover span {
+  text-decoration-color: var(--emerald);
+}
+
+.partnerDetail small {
+  font-size: 0.85rem;
+  color: var(--mist);
 }
 
 .contact {
@@ -1201,6 +1165,7 @@
   .statsHeader,
   .clientLogoHeader,
   .testimonialHeader,
+  .partnersHeader,
   .contactInner {
     grid-template-columns: 1fr;
   }
@@ -1227,7 +1192,7 @@
   .services,
   .horizontal,
   .quote,
-  .news,
+  .partners,
   .stats {
     padding-block: clamp(4.5rem, 10vh, 7rem);
   }
@@ -1249,12 +1214,16 @@
       clamp(1.5rem, 4vh, 2.5rem);
   }
 
-  .newsHeader {
-    display: block;
+  .partnerSummary {
+    grid-template-columns: minmax(0, 1fr) 1.5rem;
   }
 
-  .articleControls {
-    margin-top: 1.5rem;
+  .partnerScope {
+    grid-row: 2;
+  }
+
+  .partnerPanel[data-photo] {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1273,7 +1242,7 @@
   .services,
   .horizontal,
   .quote,
-  .news,
+  .partners,
   .stats {
     padding-block: clamp(3.8rem, 9vh, 5.5rem);
   }
@@ -1328,14 +1297,6 @@
     gap: 1.2rem;
   }
 
-  .articleCarousel {
-    --article-card: min(84vw, 20rem);
-  }
-
-  .article {
-    min-height: 24rem;
-  }
-
   .contactCopy h2 {
     max-width: 13ch;
     font-size: clamp(2.4rem, 12vw, 3.4rem);
@@ -1357,8 +1318,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reelTrack,
-  .articleTrack {
+  .reelTrack {
     transition: none;
   }
 
@@ -1382,7 +1342,7 @@
   }
 
   .serviceCard,
-  .article,
+  .partnerPlus,
   .form button,
   .toast {
     transition: none;

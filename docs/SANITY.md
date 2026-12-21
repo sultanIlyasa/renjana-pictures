@@ -57,22 +57,4 @@ Each localized object should match the names already used in the code, for examp
 }
 ```
 
-### `article`
-
-Fields:
-
-- `language`: `id` or `en`
-- `slug`: slug
-- `title`: string
-- `date`: string
-- `body`: text
-- `deck`: text
-- `paragraphs`: array of strings
-- `caption`: string
-- `cta`: string
-- `alt`: string
-- `image`: image
-- `imageUrl`: optional string fallback
-- `orderRank`: number
-
-The homepage article carousel and `/articles/[slug]` pages read this document type.
+Partnerships are not read from Sanity. Edit them in `app/data/partnerships.ts`.
