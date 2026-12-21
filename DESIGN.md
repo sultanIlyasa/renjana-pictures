@@ -12,13 +12,13 @@ colors:
   hairline: "#252B29"
 typography:
   display:
-    fontFamily: "Bricolage Grotesque, Geist Sans, sans-serif"
+    fontFamily: "Carlito, Calibri, sans-serif"
     fontSize: "clamp(2.75rem, 8vw, 7.5rem)"
     fontWeight: 700
     lineHeight: 0.95
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.02em"
   headline:
-    fontFamily: "Bricolage Grotesque, Geist Sans, sans-serif"
+    fontFamily: "Carlito, Calibri, sans-serif"
     fontSize: "clamp(2rem, 5vw, 3.5rem)"
     fontWeight: 600
     lineHeight: 1.05
@@ -125,14 +125,14 @@ A near-monochrome dark palette: a void-black room, warm cream light, and a singl
 
 ## 3. Typography
 
-**Display Font:** Bricolage Grotesque (fallback: Geist Sans, sans-serif)
+**Display Font:** Carlito Bold, the open-licensed equivalent of Calibri (fallback: Calibri, sans-serif)
 **Body Font:** Geist Sans (fallback: system-ui, sans-serif)
 **Label/Mono Font:** Geist Mono (fallback: ui-monospace, monospace)
 
-**Character:** A characterful display grotesk against a clean neutral sans — contrast by personality, not by genre. Bricolage's quirky, solid cuts give headlines keynote-stage presence; Geist keeps the reading calm and modern so the display face never has to share the spotlight. Geist Mono appears only as cinematic chrome (credits, timecodes, captions), never as body.
+**Character:** A formal, corporate humanist sans for headlines against a clean neutral sans for reading. Carlito Bold gives headlines a familiar, businesslike voice; Geist keeps body copy calm and modern. Geist Mono appears only as cinematic chrome (credits, timecodes, captions), never as body.
 
 ### Hierarchy
-- **Display** (700, `clamp(2.75rem, 8vw, 7.5rem)`, line-height 0.95, tracking -0.03em): Hero and one-line section statements only. Set big, set tight, set rarely. `text-wrap: balance`.
+- **Display** (700, `clamp(2.75rem, 8vw, 7.5rem)`, line-height 0.95, tracking -0.02em): Hero and one-line section statements only. Set big, set tight, set rarely. `text-wrap: balance`.
 - **Headline** (600, `clamp(2rem, 5vw, 3.5rem)`, line-height 1.05, tracking -0.02em): Section openers and the closing contact line. `text-wrap: balance`.
 - **Title** (600, `clamp(1.25rem, 2vw, 1.75rem)`, line-height 1.2): Card headings, stat labels, panel titles.
 - **Body** (400, `1.0625rem` / ~17px, line-height 1.6): Marketing prose and descriptions. Capped at 65–75ch. `text-wrap: pretty`. Color is Cream Light for primary copy, Mist for supporting.

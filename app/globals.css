@@ -16,7 +16,7 @@
   --hairline: #252b29;
 
   /* Type families are bundled locally through Fontsource in layout.tsx. */
-  --font-display: "Bricolage Grotesque Variable";
+  --font-display: "Carlito", "Calibri";
   --font-sans: "Geist Variable";
   --font-mono: "Geist Mono Variable";
 
@@ -46,7 +46,7 @@
   --color-mist: var(--mist);
   --color-hairline: var(--hairline);
 
-  --font-display: "Bricolage Grotesque Variable";
+  --font-display: "Carlito", "Calibri";
   --font-sans: "Geist Variable";
   --font-mono: "Geist Mono Variable";
 }

@@ -1,5 +1,4 @@
 import type { SiteLanguage } from "../components/content";
-import type { ArticleEntry } from "./articles";
 
 export type LocalizedContent<T> = Partial<Record<SiteLanguage, T>>;
 
@@ -66,15 +65,13 @@ export type Stat = {
   label: string;
 };
 
+/* A press mention. Cards built from these link out to the publisher. */
 export type ArticleCard = {
-  slug?: string;
-  image: string;
-  alt: string;
-  date: string;
+  slug: string;
+  project: string;
   title: string;
-  body: string;
-  caption: string;
-  cta: string;
+  url: string;
+  source: string;
 };
 
 export type Testimonial = {
@@ -116,6 +113,7 @@ export type StoryCopy = {
   articleTitle: string;
   articlePrev: string;
   articleNext: string;
+  articleCta: string;
   articles: ArticleCard[];
   contactCredit: string;
   contactTitle: string;
@@ -156,5 +154,4 @@ export type SiteContent = {
   lightRing?: LocalizedContent<Partial<LightRingCopy>>;
   story?: LocalizedContent<StoryContent>;
   contactDetails?: Partial<ContactDetails>;
-  articles?: LocalizedContent<ArticleEntry[]>;
 };

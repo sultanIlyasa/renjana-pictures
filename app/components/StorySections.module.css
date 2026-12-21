@@ -862,8 +862,9 @@
 .article {
   flex: 0 0 var(--article-card);
   display: grid;
-  grid-template-rows: auto auto 1fr;
-  min-height: 26rem;
+  /* Press cards carry no imagery: project kicker, then the body. */
+  grid-template-rows: auto 1fr;
+  min-height: 19rem;
   padding: 0;
   overflow: hidden;
   border: 1px solid color-mix(in oklch, var(--cream) 12%, var(--hairline));
@@ -890,25 +891,6 @@
   transform: translateY(-4px);
 }
 
-.articleImage {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--void);
-}
-
-.articleImage img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(0.82) brightness(0.86) contrast(1.08);
-  transition: transform 500ms var(--ease-out-quart);
-}
-
-.article:hover .articleImage img {
-  transform: scale(1.035);
-}
-
 .articleCaption {
   min-height: 3.35rem;
   margin: 0;
@@ -923,8 +905,9 @@
 }
 
 .articleBody {
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
   padding: clamp(1rem, 2vw, 1.35rem);
 }
 
@@ -938,13 +921,18 @@
   color: var(--emerald);
 }
 
+/* Headlines come straight from the publisher, so length varies a lot. */
 .articleBody h3 {
+  display: -webkit-box;
+  overflow: hidden;
   margin: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(1.3rem, 2vw, 1.85rem);
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.025em;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   color: var(--cream);
 }
 
@@ -961,16 +949,43 @@
 
 .articleBody a {
   display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   width: fit-content;
-  margin-top: 1.4rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--emerald);
+  /* auto pushes the CTA to the card foot so every card aligns. */
+  margin-top: auto;
+  padding-top: 1.4rem;
   color: var(--cream);
   font-family: var(--font-mono), monospace;
   font-size: 0.68rem;
   letter-spacing: 0.14em;
   text-decoration: none;
   text-transform: uppercase;
+}
+
+.articleBody a span {
+  margin: 0;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--emerald);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.articleBody a svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  fill: none;
+  stroke: var(--emerald);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--dur-state) var(--ease-out-quart);
+}
+
+.articleBody a:hover svg {
+  transform: translate(2px, -2px);
 }
 
 .articleBody a:focus-visible {

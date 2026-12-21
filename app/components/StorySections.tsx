@@ -1,11 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ARTICLES_BY_LANGUAGE, getSlugForArticleTitle } from "../data/articles";
+import { PRESS_ARTICLES } from "../data/articles";
 import type {
   ContactDetails,
   StoryContent,
@@ -90,91 +89,85 @@ const STORY_COPY: Record<SiteLanguage, StoryCopy> = {
         details: ["TVC", "Cutdown", "Post production"],
       },
     ],
-    reelCredit: "Reel strip YouTube",
+    reelCredit: "Kanal Renjana Pictures",
     reelTitle: "Showcase yang bisa terus berputar.",
     reelBody:
-      "Carousel ini memakai embed YouTube agar daftar karya bisa diganti dengan link final dari kanal klien tanpa mengubah layout.",
+      "Pilihan karya terbaru dari kanal YouTube Renjana Pictures: showreel, TVC, dokumenter, dan liputan acara.",
     reelSkip: "Lewati reel",
     reelPrev: "Reel sebelumnya",
     reelNext: "Reel berikutnya",
     reels: [
       {
-        youtubeId: "aqz-KE-bpKQ",
-        label: "Brand film",
-        title: "Ember & Oath",
-        body: "Dunia kampanye yang dibangun dari panas, tekstur, dan ritme ritual.",
+        youtubeId: "VLI_2dzhwfk",
+        label: "Showreel",
+        title: "Showreel 2026",
+        body: "Rangkuman film, iklan, konten digital, dan produksi live sepanjang satu tahun kerja.",
       },
       {
-        youtubeId: "LXb3EKWsInQ",
+        youtubeId: "KOCvRpbjPS0",
         label: "TVC",
-        title: "Cloudburst",
-        body: "Cerita produk berbasis cuaca dengan tempo studio yang terkontrol.",
+        title: "Nyalakan Baktimu - Episode 1",
+        body: "TVC Ramadan PLN 2025 tentang bakti yang terus menyala di balik layanan listrik.",
       },
       {
-        youtubeId: "M7lc1UVf-VE",
+        youtubeId: "7z-sRKBHXMA",
+        label: "TVC",
+        title: "Nyalakan Baktimu - Episode 2",
+        body: "Episode kedua kampanye Ramadan PLN dengan tempo cerita yang lebih personal.",
+      },
+      {
+        youtubeId: "KPDQWem98UE",
+        label: "TVC",
+        title: "BLTS Kesra POSIND",
+        body: "Spot penyaluran bantuan sosial POSIND yang disiapkan untuk tayang lintas kanal.",
+      },
+      {
+        youtubeId: "QI6waOJE1lg",
+        label: "Dokumenter",
+        title: "Operasi Katarak - Jambi",
+        body: "Dokumenter layanan kesehatan Kementerian Sosial yang diikuti langsung di lapangan.",
+      },
+      {
+        youtubeId: "krriOaGOfs4",
+        label: "Event film",
+        title: "Pertamina SMEXPO Merah Putih",
+        body: "Highlight pameran UMKM Pertamina dengan ritme panggung dan keramaian pengunjung.",
+      },
+      {
+        youtubeId: "y3_ySPion1w",
+        label: "Event film",
+        title: "Eventure PLN 2025",
+        body: "Liputan acara PLN dengan multi-kamera dan edit yang menjaga tempo ruangan.",
+      },
+      {
+        youtubeId: "jOrObQGOg0M",
+        label: "Event film",
+        title: "PLN Mobile Color Run",
+        body: "Highlight resmi color run PLN Mobile di Palembang, dari start sampai panggung utama.",
+      },
+      {
+        youtubeId: "LdC_F-qJRo0",
         label: "Company profile",
-        title: "Golden Hour",
-        body: "Lokasi, cahaya, dan edit yang memberi ruang pada atmosfer brand.",
+        title: "Emergency Charging Mobile",
+        body: "Profil layanan ECM PLN UID Jawa Barat dari sisi kesiapan tim di lapangan.",
       },
       {
-        youtubeId: "ScMzIvxBSi4",
-        label: "Launch film",
-        title: "Signal Room",
-        body: "Placeholder reel untuk film peluncuran dengan ritme presentasi besar.",
+        youtubeId: "Q7SQW7GTYrU",
+        label: "Kampanye",
+        title: "Hari Ibu 2025",
+        body: "Film pendek Kementerian Sosial untuk peringatan Hari Ibu tingkat nasional.",
       },
       {
-        youtubeId: "ysz5S6PUM-U",
-        label: "Behind the scenes",
-        title: "Studio Floor",
-        body: "Placeholder dokumentasi proses produksi, kru, dan keputusan visual.",
+        youtubeId: "4FSTy9n3cWI",
+        label: "Testimoni",
+        title: "Testimoni Pelanggan MT Haryono",
+        body: "Testimoni pelanggan Pertamina Patra Niaga yang diambil langsung di lokasi layanan.",
       },
       {
-        youtubeId: "YE7VzlLtp-4",
-        label: "Tourism spot",
-        title: "North Coast",
-        body: "Placeholder mood destinasi dengan pacing yang lebih tenang dan luas.",
-      },
-      {
-        youtubeId: "jNQXAC9IVRw",
-        label: "Archive",
-        title: "First Upload",
-        body: "Placeholder arsip pendek untuk variasi tekstur pada shelf reel.",
-      },
-      {
-        youtubeId: "dQw4w9WgXcQ",
-        label: "Music spot",
-        title: "Neon Cut",
-        body: "Placeholder video musik untuk melihat perilaku embed dan layout.",
-      },
-      {
-        youtubeId: "hTWKbfoikeg",
-        label: "Concert film",
-        title: "Stage Pulse",
-        body: "Placeholder energi panggung, cahaya, crowd, dan cut cepat.",
-      },
-      {
-        youtubeId: "9bZkp7q19f0",
-        label: "Pop campaign",
-        title: "Mass Appeal",
-        body: "Placeholder kampanye populer untuk mengetes thumbnail yang ramai.",
-      },
-      {
-        youtubeId: "fJ9rUzIMcZQ",
-        label: "Anthem film",
-        title: "Long Take",
-        body: "Placeholder video berdurasi panjang dengan struktur yang ikonik.",
-      },
-      {
-        youtubeId: "ktvTqknDobU",
-        label: "Performance",
-        title: "Black Stage",
-        body: "Placeholder performance untuk kontras panggung gelap dan close-up.",
-      },
-      {
-        youtubeId: "3JZ_D3ELwOQ",
-        label: "Motion package",
-        title: "Graphic Beat",
-        body: "Placeholder motion-heavy untuk memeriksa komposisi kartu kecil.",
+        youtubeId: "PMROGeK63yA",
+        label: "Dialog",
+        title: "Dialog BSU Kemnaker",
+        body: "Format dialog bersama Dirjen Kemnaker untuk menjelaskan program BSU 2025.",
       },
     ],
     statsCredit: "Ruang Karya",
@@ -216,120 +209,13 @@ const STORY_COPY: Record<SiteLanguage, StoryCopy> = {
         caption: "Caption gambar: placeholder tekstur air untuk artikel produk.",
       },
     ],
-    articleCredit: "Catatan produksi",
+    articleCredit: "Liputan media",
     articleTitle: "Cerita, Insight, dan Perspektif.",
     articlePrev: "Artikel sebelumnya",
     articleNext: "Artikel berikutnya",
-    articles: [
-      {
-        image: "/work/flame.jpg",
-        alt: "Frame api dari produksi kampanye",
-        date: "Catatan 01",
-        title: "Frame pertama sering menentukan rasa seluruh edit.",
-        body: "Cara Renjana membaca pembuka, tempo, dan arah mata sebelum timeline mulai penuh.",
-        caption: "Placeholder frame kampanye / hangat",
-        cta: "Baca catatan",
-      },
-      {
-        image: "/work/rain.jpg",
-        alt: "Frame hujan dari produksi iklan",
-        date: "Catatan 02",
-        title: "Membuat liputan live tetap terasa tersusun.",
-        body: "Broadcast adalah koreografi antara kamera, komunikasi, backup, dan sinyal akhir yang bersih.",
-        caption: "Placeholder frame TVC / hujan",
-        cta: "Lihat proses",
-      },
-      {
-        image: "/work/water.jpg",
-        alt: "Frame air dari reel produk",
-        date: "Catatan 03",
-        title: "Cutdown yang baik sudah dirancang sejak master film.",
-        body: "Satu film utama harus tahu bagaimana ia akan berubah menjadi beberapa versi yang lebih tajam.",
-        caption: "Placeholder frame produk / macro",
-        cta: "Pelajari ritme",
-      },
-      {
-        image: "/work/smoke.jpg",
-        alt: "Frame asap dari produksi fashion",
-        date: "Catatan 04",
-        title: "Asap, bayangan, dan cara memberi tepi pada campaign.",
-        body: "Placeholder artikel tentang bagaimana atmosfer gelap dipakai tanpa menenggelamkan produk.",
-        caption: "Placeholder frame fashion / smoke",
-        cta: "Baca mood",
-      },
-      {
-        image: "/work/sunset.jpg",
-        alt: "Frame sunset dari produksi lokasi",
-        date: "Catatan 05",
-        title: "Golden hour bukan hanya cantik, tapi disiplin waktu.",
-        body: "Placeholder artikel tentang keputusan lokasi, blocking, dan jadwal shoot di cahaya pendek.",
-        caption: "Placeholder frame lokasi / golden hour",
-        cta: "Lihat catatan",
-      },
-      {
-        image: "/work/flame.jpg",
-        alt: "Detail api untuk artikel color grading",
-        date: "Catatan 06",
-        title: "Color grading sebagai arah emosi, bukan filter.",
-        body: "Placeholder artikel tentang menjaga warna tetap punya fungsi cerita di setiap format turunan.",
-        caption: "Placeholder artikel color / flame",
-        cta: "Baca warna",
-      },
-      {
-        image: "/work/rain.jpg",
-        alt: "Detail air untuk artikel sound design",
-        date: "Catatan 07",
-        title: "Sound design membuat gambar terasa lebih dekat.",
-        body: "Placeholder artikel tentang detail suara kecil yang membuat frame lebih hidup.",
-        caption: "Placeholder artikel sound / rain",
-        cta: "Dengar proses",
-      },
-      {
-        image: "/work/water.jpg",
-        alt: "Tekstur air untuk artikel produk",
-        date: "Catatan 08",
-        title: "Product reel butuh tekstur, bukan hanya packshot.",
-        body: "Placeholder artikel tentang menambah rasa material pada produk yang diam.",
-        caption: "Placeholder artikel texture / water",
-        cta: "Baca detail",
-      },
-      {
-        image: "/work/smoke.jpg",
-        alt: "Frame asap untuk artikel lighting",
-        date: "Catatan 09",
-        title: "Lighting yang baik memberi ruang pada bentuk.",
-        body: "Placeholder artikel tentang key light, negative fill, dan kontrol kontras di studio.",
-        caption: "Placeholder artikel lighting / smoke",
-        cta: "Lihat setup",
-      },
-      {
-        image: "/work/sunset.jpg",
-        alt: "Landscape sunset untuk artikel tourism film",
-        date: "Catatan 10",
-        title: "Film destinasi harus tahu kapan harus diam.",
-        body: "Placeholder artikel tentang pacing lambat, napas lokasi, dan transisi yang tidak berisik.",
-        caption: "Placeholder artikel tourism / sunset",
-        cta: "Baca ritme",
-      },
-      {
-        image: "/work/flame.jpg",
-        alt: "Frame kampanye untuk artikel treatment",
-        date: "Catatan 11",
-        title: "Treatment yang kuat membuat shoot day lebih tenang.",
-        body: "Placeholder artikel tentang menerjemahkan brief menjadi shot, tone, dan batas keputusan.",
-        caption: "Placeholder artikel treatment / campaign",
-        cta: "Buka treatment",
-      },
-      {
-        image: "/work/rain.jpg",
-        alt: "Frame produksi lapangan untuk artikel delivery",
-        date: "Catatan 12",
-        title: "Delivery master adalah bagian dari craft.",
-        body: "Placeholder artikel tentang finishing, format, subtitle, dan kesiapan tayang lintas kanal.",
-        caption: "Placeholder artikel delivery / broadcast",
-        cta: "Baca akhir",
-      },
-    ],
+    articleCta: "Baca di media",
+    /* Always overridden with PRESS_ARTICLES; kept to satisfy StoryCopy. */
+    articles: PRESS_ARTICLES,
     contactCredit: "Kontak langsung",
     contactTitle: "Bawa brief berikutnya ke Renjana.",
     contactBody:
@@ -381,91 +267,85 @@ const STORY_COPY: Record<SiteLanguage, StoryCopy> = {
         details: ["TVC", "Social cutdowns", "Post production"],
       },
     ],
-    reelCredit: "YouTube reel strip",
+    reelCredit: "Renjana Pictures channel",
     reelTitle: "A showcase that keeps looping.",
     reelBody:
-      "The reel list is now YouTube-embed driven, so final client videos can be swapped in by changing IDs, not rebuilding the section.",
+      "Recent work from the Renjana Pictures YouTube channel: showreels, spots, documentary, and event films.",
     reelSkip: "Skip reel",
     reelPrev: "Previous reel",
     reelNext: "Next reel",
     reels: [
       {
-        youtubeId: "aqz-KE-bpKQ",
-        label: "Brand film",
-        title: "Ember & Oath",
-        body: "A campaign world built around heat, texture, and ritual.",
+        youtubeId: "VLI_2dzhwfk",
+        label: "Showreel",
+        title: "Showreel 2026",
+        body: "A year of film, commercial, digital content, and live production in one cut.",
       },
       {
-        youtubeId: "LXb3EKWsInQ",
+        youtubeId: "KOCvRpbjPS0",
         label: "Television spot",
-        title: "Cloudburst",
-        body: "A weather-driven product story with a controlled studio rhythm.",
+        title: "Nyalakan Baktimu - Episode 1",
+        body: "A PLN Ramadan spot about the quiet service that keeps the lights on.",
       },
       {
-        youtubeId: "M7lc1UVf-VE",
+        youtubeId: "7z-sRKBHXMA",
+        label: "Television spot",
+        title: "Nyalakan Baktimu - Episode 2",
+        body: "The campaign's second episode, told at a closer and more personal range.",
+      },
+      {
+        youtubeId: "KPDQWem98UE",
+        label: "Television spot",
+        title: "BLTS Kesra POSIND",
+        body: "A POSIND social-aid spot cut for delivery across every channel.",
+      },
+      {
+        youtubeId: "QI6waOJE1lg",
+        label: "Documentary",
+        title: "Cataract Surgery Programme - Jambi",
+        body: "A Ministry of Social Affairs health-service documentary followed on the ground.",
+      },
+      {
+        youtubeId: "krriOaGOfs4",
+        label: "Event film",
+        title: "Pertamina SMEXPO Merah Putih",
+        body: "Exhibition highlight carrying the pace of the stage and the crowd.",
+      },
+      {
+        youtubeId: "y3_ySPion1w",
+        label: "Event film",
+        title: "Eventure PLN 2025",
+        body: "Multi-camera PLN event coverage edited to hold the tempo of the room.",
+      },
+      {
+        youtubeId: "jOrObQGOg0M",
+        label: "Event film",
+        title: "PLN Mobile Color Run",
+        body: "The official highlight film for PLN Mobile's Palembang color run.",
+      },
+      {
+        youtubeId: "LdC_F-qJRo0",
         label: "Company profile",
-        title: "Golden Hour",
-        body: "Location, light, and an edit that lets the brand breathe.",
+        title: "Emergency Charging Mobile",
+        body: "PLN West Java's mobile charging service, told from field readiness.",
       },
       {
-        youtubeId: "ScMzIvxBSi4",
-        label: "Launch film",
-        title: "Signal Room",
-        body: "Placeholder reel for a launch film with keynote-scale pacing.",
+        youtubeId: "Q7SQW7GTYrU",
+        label: "Campaign",
+        title: "Mother's Day 2025",
+        body: "A short film for the Ministry of Social Affairs' national Mother's Day.",
       },
       {
-        youtubeId: "ysz5S6PUM-U",
-        label: "Behind the scenes",
-        title: "Studio Floor",
-        body: "Placeholder production process, crew rhythm, and visual decisions.",
+        youtubeId: "4FSTy9n3cWI",
+        label: "Testimonial",
+        title: "Customer Testimony, MT Haryono",
+        body: "Pertamina Patra Niaga customer testimony, shot on the service floor.",
       },
       {
-        youtubeId: "YE7VzlLtp-4",
-        label: "Tourism spot",
-        title: "North Coast",
-        body: "Placeholder destination mood with slower, wider editorial pacing.",
-      },
-      {
-        youtubeId: "jNQXAC9IVRw",
-        label: "Archive",
-        title: "First Upload",
-        body: "Placeholder short archive clip for thumbnail texture variation.",
-      },
-      {
-        youtubeId: "dQw4w9WgXcQ",
-        label: "Music spot",
-        title: "Neon Cut",
-        body: "Placeholder music video for embed and shelf behavior checks.",
-      },
-      {
-        youtubeId: "hTWKbfoikeg",
-        label: "Concert film",
-        title: "Stage Pulse",
-        body: "Placeholder stage energy, light, crowd, and fast-cut coverage.",
-      },
-      {
-        youtubeId: "9bZkp7q19f0",
-        label: "Pop campaign",
-        title: "Mass Appeal",
-        body: "Placeholder popular-culture campaign with busy thumbnail energy.",
-      },
-      {
-        youtubeId: "fJ9rUzIMcZQ",
-        label: "Anthem film",
-        title: "Long Take",
-        body: "Placeholder long-form video with a recognizable editorial arc.",
-      },
-      {
-        youtubeId: "ktvTqknDobU",
-        label: "Performance",
-        title: "Black Stage",
-        body: "Placeholder performance piece for dark-stage and close-up contrast.",
-      },
-      {
-        youtubeId: "3JZ_D3ELwOQ",
-        label: "Motion package",
-        title: "Graphic Beat",
-        body: "Placeholder motion-heavy reel to test small-card composition.",
+        youtubeId: "PMROGeK63yA",
+        label: "Interview",
+        title: "BSU Dialogue with Kemnaker",
+        body: "An interview format with Kemnaker's Director General on the 2025 BSU programme.",
       },
     ],
     statsCredit: "Operational calm",
@@ -507,120 +387,13 @@ const STORY_COPY: Record<SiteLanguage, StoryCopy> = {
         caption: "Image caption: water texture placeholder for product article.",
       },
     ],
-    articleCredit: "Notes from the floor",
-    articleTitle: "Articles that read like production memory.",
+    articleCredit: "In the press",
+    articleTitle: "Stories, Insight, and Perspective.",
     articlePrev: "Previous article",
     articleNext: "Next article",
-    articles: [
-      {
-        image: "/work/flame.jpg",
-        alt: "Flame campaign production frame",
-        date: "Field Note 01",
-        title: "Why the first frame decides the rest of the edit.",
-        body: "A short look at how Renjana blocks attention before the timeline ever opens.",
-        caption: "Placeholder campaign frame / warm palette",
-        cta: "Read note",
-      },
-      {
-        image: "/work/rain.jpg",
-        alt: "Rain-lit advertising production frame",
-        date: "Field Note 02",
-        title: "Making live coverage feel composed.",
-        body: "Broadcast work is choreography: camera, comms, redundancy, and a calm final signal.",
-        caption: "Placeholder TVC frame / rain",
-        cta: "See process",
-      },
-      {
-        image: "/work/water.jpg",
-        alt: "Water product reel frame",
-        date: "Field Note 03",
-        title: "The quiet advantage of campaign cutdowns.",
-        body: "A good master film already knows how it will become six sharper versions.",
-        caption: "Placeholder product frame / macro",
-        cta: "Study rhythm",
-      },
-      {
-        image: "/work/smoke.jpg",
-        alt: "Smoke-led fashion production frame",
-        date: "Field Note 04",
-        title: "Atmosphere gives a campaign its edge.",
-        body: "Placeholder article on using haze, shadow, and restraint without burying the subject.",
-        caption: "Placeholder fashion frame / smoke",
-        cta: "Read mood",
-      },
-      {
-        image: "/work/sunset.jpg",
-        alt: "Sunset location production frame",
-        date: "Field Note 05",
-        title: "Golden hour is beautiful because it is strict.",
-        body: "Placeholder article on location timing, blocking, and making short light windows count.",
-        caption: "Placeholder location frame / golden hour",
-        cta: "See note",
-      },
-      {
-        image: "/work/flame.jpg",
-        alt: "Color grading flame reference frame",
-        date: "Field Note 06",
-        title: "Color grading is emotional direction, not a filter.",
-        body: "Placeholder article on keeping color intentional across master edits and campaign cutdowns.",
-        caption: "Placeholder color article / flame",
-        cta: "Read color",
-      },
-      {
-        image: "/work/rain.jpg",
-        alt: "Rain texture for sound design article",
-        date: "Field Note 07",
-        title: "Sound design makes images feel closer.",
-        body: "Placeholder article on small sound details that make a frame feel physically present.",
-        caption: "Placeholder sound article / rain",
-        cta: "Hear process",
-      },
-      {
-        image: "/work/water.jpg",
-        alt: "Water texture for product film article",
-        date: "Field Note 08",
-        title: "Product reels need texture, not only packshots.",
-        body: "Placeholder article on adding material feeling to objects that do not move by themselves.",
-        caption: "Placeholder texture article / water",
-        cta: "Read detail",
-      },
-      {
-        image: "/work/smoke.jpg",
-        alt: "Smoke frame for lighting article",
-        date: "Field Note 09",
-        title: "Good lighting gives shape somewhere to breathe.",
-        body: "Placeholder article on key light, negative fill, and controlled contrast in studio work.",
-        caption: "Placeholder lighting article / smoke",
-        cta: "See setup",
-      },
-      {
-        image: "/work/sunset.jpg",
-        alt: "Sunset landscape for tourism film article",
-        date: "Field Note 10",
-        title: "A destination film must know when to stay quiet.",
-        body: "Placeholder article on slower pacing, place memory, and transitions that do not interrupt.",
-        caption: "Placeholder tourism article / sunset",
-        cta: "Read pacing",
-      },
-      {
-        image: "/work/flame.jpg",
-        alt: "Campaign frame for treatment article",
-        date: "Field Note 11",
-        title: "A strong treatment makes shoot day calmer.",
-        body: "Placeholder article on turning a brief into shots, tone, boundaries, and decisions.",
-        caption: "Placeholder treatment article / campaign",
-        cta: "Open treatment",
-      },
-      {
-        image: "/work/rain.jpg",
-        alt: "Field production frame for delivery article",
-        date: "Field Note 12",
-        title: "Delivery masters are part of the craft.",
-        body: "Placeholder article on finishing, formats, captions, subtitles, and channel readiness.",
-        caption: "Placeholder delivery article / broadcast",
-        cta: "Read finish",
-      },
-    ],
+    articleCta: "Read the coverage",
+    /* Always overridden with PRESS_ARTICLES; kept to satisfy StoryCopy. */
+    articles: PRESS_ARTICLES,
     contactCredit: "Direct contact",
     contactTitle: "Bring the next brief to Renjana.",
     contactBody:
@@ -758,7 +531,7 @@ export default function StorySections({
   const [formState, setFormState] = useState<"idle" | "sending" | "sent">("idle");
   const copy = getStoryCopy(language, {
     ...content,
-    articles: ARTICLES_BY_LANGUAGE[language],
+    articles: PRESS_ARTICLES,
   });
   const contactDetails = {
     ...CONTACT_DETAILS,
@@ -1197,36 +970,21 @@ export default function StorySections({
                     data-loop-position={position}
                     className={styles.article}
                   >
-                    <div className={styles.articleImage}>
-                      <Image
-                        src={article.image}
-                        alt={article.alt}
-                        width={720}
-                        height={480}
-                        sizes="(max-width: 720px) 82vw, (max-width: 1180px) 38vw, 24vw"
-                        loading={
-                          position >= articleCount &&
-                          position < articleCount * (ARTICLE_LOOP_COPY_COUNT - 1)
-                            ? "eager"
-                            : "lazy"
-                        }
-                        decoding="async"
-                      />
-                    </div>
-                    <p className={styles.articleCaption}>{article.caption}</p>
+                    <p className={styles.articleCaption}>{article.project}</p>
                     <div className={styles.articleBody}>
-                      <span>{article.date}</span>
+                      <span>{article.source}</span>
                       <h3>{article.title}</h3>
-                      <p>{article.body}</p>
-                      <Link
-                        href={`/articles/${
-                          article.slug ?? getSlugForArticleTitle(article.title)
-                        }`}
-                        prefetch={isHiddenClone ? false : undefined}
+                      <a
+                        href={article.url}
+                        target="_blank"
+                        rel="noreferrer"
                         tabIndex={isHiddenClone ? -1 : undefined}
                       >
-                        {article.cta}
-                      </Link>
+                        <span>{copy.articleCta}</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M7 17 17 7M9 7h8v8" />
+                        </svg>
+                      </a>
                     </div>
                   </article>
                 );
